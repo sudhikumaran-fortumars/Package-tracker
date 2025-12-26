@@ -122,7 +122,6 @@ class PackageCard extends StatelessWidget {
   }
 
   Widget _buildProgressIndicator() {
-    final events = package.trackingEvents;
     final currentStatus = package.status;
     
     return Column(

@@ -4,6 +4,7 @@ import 'package:package_tracker/models/package_model.dart';
 import 'package:package_tracker/providers/package_provider.dart';
 import 'package:package_tracker/widgets/tracking_timeline.dart';
 import 'package:package_tracker/widgets/package_info_card.dart';
+import 'package:package_tracker/screens/add_package_screen.dart';
 
 class PackageDetailScreen extends StatefulWidget {
   final String packageId;
@@ -390,11 +391,13 @@ class _PackageDetailScreenState extends State<PackageDetailScreen> {
               await provider.deletePackage(package.id);
               if (mounted) {
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Package deleted successfully'),
-                  ),
-                );
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Package deleted successfully'),
+                    ),
+                  );
+                }
               }
             },
             child: const Text('Delete'),

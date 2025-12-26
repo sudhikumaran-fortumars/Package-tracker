@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:package_tracker/providers/package_provider.dart';
+import 'package:package_tracker/providers/auth_provider.dart';
 import 'package:package_tracker/models/package_model.dart';
 import 'package:package_tracker/screens/add_package_screen.dart';
 import 'package:package_tracker/screens/search_screen.dart';
@@ -51,6 +52,26 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               MaterialPageRoute(builder: (context) => const SettingsScreen()),
             ),
           ),
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              if (value == 'logout') {
+                _showLogoutDialog(context);
+              }
+            },
+            itemBuilder: (BuildContext context) => [
+              const PopupMenuItem<String>(
+                value: 'logout',
+                child: Row(
+                  children: [
+                    Icon(Icons.logout, color: Colors.red),
+                    SizedBox(width: 8),
+                    Text('Logout'),
+                  ],
+                ),
+              ),
+            ],
+            child: const Icon(Icons.more_vert),
+          ),
         ],
         bottom: TabBar(
           controller: _tabController,
@@ -65,10 +86,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         children: [
           // Quick Stats
           const QuickStatsCard(),
-          
+
           // Filter Chips
           const StatusFilterChips(),
-          
+
           // Tab Content
           Expanded(
             child: TabBarView(
@@ -124,8 +145,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildInTransitList() {
     return Consumer<PackageProvider>(
       builder: (context, provider, child) {
-        final inTransitPackages = provider.getPackagesByStatus(PackageStatus.inTransit);
-        
+        final inTransitPackages =
+            provider.getPackagesByStatus(PackageStatus.inTransit);
+
         if (inTransitPackages.isEmpty) {
           return _buildEmptyState('No packages in transit');
         }
@@ -148,8 +170,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildDeliveredList() {
     return Consumer<PackageProvider>(
       builder: (context, provider, child) {
-        final deliveredPackages = provider.getPackagesByStatus(PackageStatus.delivered);
-        
+        final deliveredPackages =
+            provider.getPackagesByStatus(PackageStatus.delivered);
+
         if (deliveredPackages.isEmpty) {
           return _buildEmptyState('No delivered packages');
         }
@@ -183,15 +206,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           Text(
             message ?? 'No packages yet',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: Colors.grey[600],
-            ),
+                  color: Colors.grey[600],
+                ),
           ),
           const SizedBox(height: 8),
           Text(
             'Add your first package to get started',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[500],
-            ),
+                  color: Colors.grey[500],
+                ),
           ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
@@ -222,13 +245,42 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             Text('Status: ${package.status.displayName}'),
             Text('Carrier: ${package.carrier.displayName}'),
             if (package.estimatedDelivery != null)
-              Text('Estimated Delivery: ${package.estimatedDelivery!.toString().split(' ')[0]}'),
+              Text(
+                  'Estimated Delivery: ${package.estimatedDelivery!.toString().split(' ')[0]}'),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Logout'),
+        content: const Text('Are you sure you want to logout?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(context);
+              final authProvider =
+                  Provider.of<AuthProvider>(context, listen: false);
+              await authProvider.signOut();
+            },
+            child: const Text(
+              'Logout',
+              style: TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),

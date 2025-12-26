@@ -1,10 +1,10 @@
 name: package_tracker
 description: A comprehensive package tracking application like Amazon's shipment tracking
-publish_to: 'none'
+publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -22,6 +22,7 @@ dependencies:
   google_maps_flutter: ^2.5.0
   geolocator: ^10.1.0
   flutter_local_notifications: ^16.3.0
+  timezone: ^0.9.4
   lottie: ^2.7.0
   cached_network_image: ^3.3.0
   dio: ^5.3.2

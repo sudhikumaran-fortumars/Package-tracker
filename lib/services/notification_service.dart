@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:package_tracker/models/package_model.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _notifications =
@@ -206,7 +207,7 @@ class NotificationService {
       DateTime.now().millisecondsSinceEpoch.remainder(100000),
       'Delivery Reminder',
       '$packageName is scheduled for delivery today',
-      deliveryDate,
+      tz.TZDateTime.from(deliveryDate, tz.local),
       details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:

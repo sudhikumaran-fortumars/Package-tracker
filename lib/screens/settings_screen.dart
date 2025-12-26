@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:package_tracker/providers/package_provider.dart';
-import 'package:package_tracker/screens/map_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

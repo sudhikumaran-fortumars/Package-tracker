@@ -1,10 +1,7 @@
-import 'dart:convert';
 import 'dart:math';
-import 'package:http/http.dart' as http;
 import 'package:package_tracker/models/package_model.dart';
 
 class PackageService {
-  static const String _baseUrl = 'https://api.package-tracker.com'; // Mock API
 
   Future<Package?> fetchTrackingInfo(String trackingNumber) async {
     try {
